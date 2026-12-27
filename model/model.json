@@ -1,0 +1,63 @@
+{
+ "size": 64,
+ "layers": [
+  [
+   1,
+   16
+  ],
+  [
+   16,
+   32
+  ],
+  [
+   32,
+   64
+  ],
+  [
+   64,
+   96
+  ]
+ ],
+ "mean": 0.5716993808746338,
+ "std": 0.17409753799438477,
+ "threshold": 0.10500000000000001,
+ "parameters": 78785,
+ "test_images": 624,
+ "test": {
+  "auc": 0.9853166776243699,
+  "accuracy": 0.9182692307692307,
+  "sensitivity": 1.0,
+  "specificity": 0.782051282051282,
+  "true_positive": 390,
+  "true_negative": 183,
+  "false_positive": 51,
+  "false_negative": 0
+ },
+ "validation_auc": 0.9968961249166904,
+ "samples": [
+  {
+   "label": 0,
+   "probability": 0.00283993873745203
+  },
+  {
+   "label": 0,
+   "probability": 0.002661151811480522
+  },
+  {
+   "label": 0,
+   "probability": 0.011257897131145
+  },
+  {
+   "label": 1,
+   "probability": 0.9999769926071167
+  },
+  {
+   "label": 1,
+   "probability": 0.9996240139007568
+  },
+  {
+   "label": 1,
+   "probability": 0.9976108074188232
+  }
+ ]
+}
