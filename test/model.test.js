@@ -24,3 +24,13 @@ test('reported results are consistent', () => {
   assert.equal(t.true_positive + t.true_negative + t.false_positive + t.false_negative, info.test_images);
   assert.ok(Math.abs(t.accuracy - (t.true_positive + t.true_negative) / info.test_images) < 1e-9);
 });
+test('results from the other hospital are consistent', () => {
+  const o = info.other_hospital;
+  for (const part of [o.pneumonia_flagged, o.nothing_found_flagged, o.other_findings_flagged]) {
+    assert.ok(Math.abs(part.share - part.count / part.total) < 1e-9);
+    assert.ok(part.range[0] < part.share && part.share < part.range[1]);
+  }
+  const total = o.pneumonia_flagged.total + o.nothing_found_flagged.total + o.other_findings_flagged.total;
+  assert.equal(total, 22433);
+  assert.ok(o.auc_range[0] < o.auc && o.auc < o.auc_range[1]);
+});

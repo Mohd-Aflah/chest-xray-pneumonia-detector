@@ -1,0 +1,35 @@
+name: Test on another hospital
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['training/other_hospital.*', '.github/workflows/other-hospital.yml']
+permissions:
+  contents: write
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the X-rays
+        run: |
+          mkdir -p training/data
+          curl --proto '=https' -sSfL --retry 5 -o training/data/chestmnist_64.npz "https://zenodo.org/records/10519652/files/chestmnist_64.npz?download=1"
+      - run: |
+          pip install --only-binary :all: numpy==2.6.0
+      - run: python training/other_hospital.py
+      - run: node training/other_hospital.mjs
+      - name: Save the results
+        run: |
+          git config user.name "Mohammed Aflah"
+          git config user.email "mohdaflah77@gmail.com"
+          git add model/model.json
+          git diff --cached --quiet || git commit -m "Save the results from the other hospital"
+          git push

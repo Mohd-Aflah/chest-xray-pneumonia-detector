@@ -245,3 +245,10 @@ footer a {
     padding-right: 14px;
   }
 }
+
+#report table + h2 {
+  margin-top: 56px;
+}
+#report p {
+  max-width: 720px;
+}
