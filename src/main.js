@@ -98,6 +98,11 @@ try {
     `On ${n} test X-rays it never saw in training, it was right ${pct(t.accuracy)} of the time. It caught ${pct(t.sensitivity)} of pneumonia cases and correctly cleared ${pct(t.specificity)} of normal ones.`;
   $('table').innerHTML =
     `<tr><th>Pneumonia</th><td>${t.true_positive}</td><td>${t.false_negative} missed</td></tr><tr><th>Normal</th><td>${t.false_positive} false alarms</td><td>${t.true_negative}</td></tr>`;
+  const o = model.info.other_hospital;
+  $('elsewhere').textContent =
+    `No, not well. The same model, unchanged, scored ${o.nothing_found_flagged.total.toLocaleString('en')} X-rays with no findings and ${o.pneumonia_flagged.total} with pneumonia from the NIH hospital. It flagged ${pct(o.pneumonia_flagged.share)} of the pneumonia cases, but also ${pct(o.nothing_found_flagged.share)} of those with nothing found.`;
+  $('compare').innerHTML =
+    `<tr><th>Pneumonia caught</th><td>${pct(t.sensitivity)}</td><td>${pct(o.pneumonia_flagged.share)}</td></tr><tr><th>False alarms</th><td>${pct(1 - t.specificity)}</td><td>${pct(o.nothing_found_flagged.share)}</td></tr><tr><th>AUC (0.5 is guessing)</th><td>${t.auc.toFixed(3)}</td><td>${o.auc.toFixed(3)}</td></tr>`;
 } catch (e) {
   $('verdict').textContent = 'The model could not be loaded';
   $('why').textContent = 'Reload the page. If you opened the file directly, start a local web server first.';

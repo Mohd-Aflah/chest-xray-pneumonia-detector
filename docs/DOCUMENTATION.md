@@ -7,6 +7,8 @@
 | `src/model.js` | Runs the network in the browser |
 | `src/main.js` | The page |
 | `training/train.py` | Training and testing |
+| `training/other_hospital.py` | Takes out the second hospital's test X-rays |
+| `training/other_hospital.mjs` | Scores them with the browser model |
 | `model/weights.bin` | Trained weights, 32-bit floats |
 | `model/model.json` | Network shape, threshold and test results |
 | `samples/xrays.bin` | Six test X-rays, 64 by 64 bytes each |
@@ -30,6 +32,17 @@ It takes about ten minutes on a laptop without a graphics card. Exact numbers ca
 - Small random turns, zooms, shifts and brightness changes
 - Classes weighted, because three quarters of the training X-rays show pneumonia
 - The best pass and the threshold were chosen on the validation set. The test set was used once, at the end
+
+## Testing on the second hospital
+
+This runs on GitHub in `.github/workflows/other-hospital.yml`. To run it yourself, download `chestmnist_64.npz` (402 MB) from [Zenodo](https://zenodo.org/records/10519652) into `training/data`, then:
+
+```bash
+python training/other_hospital.py
+node training/other_hospital.mjs
+```
+
+Nothing was tuned on these X-rays. The threshold of 0.105 is the one chosen on the first hospital's validation set.
 
 ## Using the model in code
 
