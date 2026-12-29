@@ -4,7 +4,7 @@ A small neural network that scores chest X-rays for signs of pneumonia and shows
 
 ![Chest X-ray Pneumonia Detector screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/chest-xray-pneumonia-detector/
+**Live demo:** https://xray.aflah.xyz/
 
 ## Features
 
