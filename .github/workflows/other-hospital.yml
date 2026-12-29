@@ -31,5 +31,5 @@ jobs:
           git config user.name "Mohammed Aflah"
           git config user.email "mohdaflah77@gmail.com"
           git add model/model.json
-          git commit -m "Save the results from the other hospital"
+          git diff --cached --quiet || git commit -m "Save the results from the other hospital"
           git push
