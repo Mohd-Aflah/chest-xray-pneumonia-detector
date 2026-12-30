@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Model } from '../src/model.js';
+import { curve, weigh } from '../src/weigh.js';
 const at = (p) => new URL('../' + p, import.meta.url),
   info = JSON.parse(fs.readFileSync(at('model/model.json'))),
   raw = fs.readFileSync(at('model/weights.bin')),
@@ -47,4 +48,25 @@ test('the counted scores give the reported results', () => {
     [b.other_findings, info.other_hospital.other_findings_flagged],
   ])
     assert.deepEqual([flagged(counts), all(counts)], [part.count, part.total]);
+});
+test('a threshold is weighed correctly', () => {
+  const place = { sick: [1, 1, 8], well: [6, 2, 2] },
+    now = weigh(place, 2, 0.1);
+  assert.equal(now.found, 0.8);
+  assert.equal(now.false_alarm, 0.2);
+  assert.ok(Math.abs(now.believed - 0.08 / 0.26) < 1e-12);
+  assert.equal(weigh(place, 3, 0.1).believed, null);
+  assert.deepEqual([curve(place)[0], curve(place).at(-1)], [
+    [0, 0],
+    [1, 1],
+  ]);
+});
+test('the area under each curve matches the reported AUC', () => {
+  const { first_hospital: a, other_hospital: b } = JSON.parse(fs.readFileSync(at('model/scores.json'))),
+    area = (place) => {
+      const c = curve(place);
+      return c.slice(1).reduce((sum, [x, y], i) => sum + (x - c[i][0]) * ((y + c[i][1]) / 2), 0);
+    };
+  assert.ok(Math.abs(area({ sick: a.pneumonia, well: a.normal }) - info.test.auc) < 0.01);
+  assert.ok(Math.abs(area({ sick: b.pneumonia, well: b.nothing_found }) - info.other_hospital.auc) < 0.01);
 });

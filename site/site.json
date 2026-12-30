@@ -1,0 +1,22 @@
+{
+  "name": "Chest X-ray Pneumonia Detector",
+  "description": "A small neural network that scores chest X-rays for signs of pneumonia, and a test of how badly it carries over to another hospital. For learning only.",
+  "url": "https://xray.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/chest-xray-pneumonia-detector",
+  "hue": 205,
+  "note": "For learning only, not for diagnosis. X-rays stay on this device.",
+  "packages": ".",
+  "out": ".",
+  "index": "index.html",
+  "nav": [
+    { "name": "Work", "items": [{ "label": "X-ray", "icon": "image", "view": "xray" }] },
+    { "name": "Evidence", "items": [{ "label": "Set the threshold", "icon": "scales", "view": "threshold" }, { "label": "Two hospitals", "icon": "buildings", "view": "hospitals" }] }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the network does and why its heatmap is a true account of the score.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "results", "title": "Run it and results", "lead": "Start it on your computer, and what happened at the first and the second hospital.", "parts": [["README.md", "Run it"]] },
+    { "slug": "training", "title": "Training", "lead": "How the network was trained, and how to train and test it again.", "parts": [["docs/DOCUMENTATION.md", "How it was trained"], ["docs/DOCUMENTATION.md", "Training it yourself"], ["docs/DOCUMENTATION.md", "Testing on the second hospital"]] },
+    { "slug": "code", "title": "Code", "lead": "Where everything is, and how to use the model in your own page.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["docs/DOCUMENTATION.md", "Using the model in code"], ["README.md", "Test it"]] },
+    { "slug": "limits", "title": "Limits", "lead": "What it must not be used for, and why.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+  ]
+}

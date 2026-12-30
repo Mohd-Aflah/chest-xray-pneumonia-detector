@@ -2,13 +2,18 @@
 
 A small neural network that scores chest X-rays for signs of pneumonia and shows which areas drove the score. It runs entirely in your browser. For learning only, not for diagnosis.
 
-![Chest X-ray Pneumonia Detector screenshot](docs/screenshot.png)
+![Every threshold at two hospitals](docs/pictures/threshold.png)
 
-**Live demo:** https://xray.aflah.xyz/
+**Live:** https://xray.aflah.xyz/ · **Documentation:** https://xray.aflah.xyz/documentation/
+
+| An X-ray with the heatmap behind its score | Two hospitals compared, dark theme | Documentation in the site |
+|---|---|---|
+| ![An X-ray with the heatmap behind its score](docs/pictures/xray.png) | ![Two hospitals compared, dark theme](docs/pictures/hospitals-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
 - Heatmap of what pushed the score up or down
+- Move the threshold and see cases caught, false alarms and how often a flag is right, at both hospitals
 - Tested on 22,433 X-rays from a second hospital, with the poor result shown
 - Runs on your device, so X-rays are never uploaded
 - Six test X-rays included, with their true labels
@@ -58,13 +63,13 @@ The NIH labels were taken from report text by software and contain mistakes, and
 npm test
 ```
 
-The tests check that the browser gives the same answers as PyTorch on the sample X-rays, and that the reported results for both hospitals add up.
+The tests check that the browser gives the same answers as PyTorch on the sample X-rays, that the reported results for both hospitals add up, and that the counted scores give the same results and curves.
 
 ## How it works
 
-Four convolution layers feed an average over the picture, so the score is exactly the average of the heatmap plus a constant. That makes the heatmap a true account of the score, known as class activation mapping. The network has about 79,000 numbers and takes a fraction of a second.
+![Architecture of Chest X-ray Pneumonia Detector](docs/architecture.svg)
 
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
+Four convolution layers feed an average over the picture, so the score is exactly the average of the heatmap plus a constant. That makes the heatmap a true account of the score, known as class activation mapping. The network has about 79,000 numbers and takes a fraction of a second.
 
 ## Limits
 
@@ -75,8 +80,21 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - The heatmap shows what the network used, which is not always where the disease is
 - On validation X-rays its AUC was higher (0.997) than on the test set, a sign that new data is harder
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://xray.aflah.xyz/documentation/overview/) | What the network does and why its heatmap is a true account of the score. |
+| [Run it and results](https://xray.aflah.xyz/documentation/results/) | Start it on your computer, and what happened at the first and the second hospital. |
+| [Training](https://xray.aflah.xyz/documentation/training/) | How the network was trained, and how to train and test it again. |
+| [Code](https://xray.aflah.xyz/documentation/code/) | Where everything is, and how to use the model in your own page. |
+| [Limits](https://xray.aflah.xyz/documentation/limits/) | What it must not be used for, and why. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - Data: PneumoniaMNIST from [MedMNIST v2](https://medmnist.com), Yang et al., Scientific Data 2023, CC BY 4.0. The six included samples come from it
 - Second hospital: ChestMNIST, also from MedMNIST v2, CC BY 4.0, made from NIH ChestX-ray14 (Wang et al., CVPR 2017)
 - Original X-rays: Kermany et al., Cell 2018, CC BY 4.0

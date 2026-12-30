@@ -1,5 +1,6 @@
 // Chest X-ray Pneumonia Detector. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import { Model } from './model.js';
+import { curve, weigh } from './weigh.js';
 const $ = (id) => document.getElementById(id),
   pct = (v) => (v * 100).toFixed(1) + '%';
 let model, current;
@@ -42,7 +43,7 @@ function read(gray, image, truth) {
   $('dot').style.left = r.probability * 100 + '%';
   $('cut').style.left = t * 100 + '%';
   $('why').textContent =
-    `The model's score is ${r.probability.toFixed(2)}. It flags anything from ${t.toFixed(2)} up. ${truth === undefined ? 'This is not a diagnosis.' : `The dataset labels this X-ray ${truth ? 'pneumonia' : 'normal'}, so the model is ${hit === !!truth ? 'right' : 'wrong'} here.`}`;
+    `The model's score is ${r.probability.toFixed(2)}. It flags anything from ${t.toFixed(3)} up. ${truth === undefined ? 'This is not a diagnosis.' : `The dataset labels this X-ray ${truth ? 'pneumonia' : 'normal'}, so the model is ${hit === !!truth ? 'right' : 'wrong'} here.`}`;
 }
 const press = (b) => {
   for (const x of $('films').children) x.setAttribute('aria-pressed', x === b);
@@ -94,15 +95,99 @@ try {
     $('films').append(b);
   });
   $('films').children[3].click();
-  $('results').textContent =
-    `On ${n} test X-rays it never saw in training, it was right ${pct(t.accuracy)} of the time. It caught ${pct(t.sensitivity)} of pneumonia cases and correctly cleared ${pct(t.specificity)} of normal ones.`;
-  $('table').innerHTML =
-    `<tr><th>Pneumonia</th><td>${t.true_positive}</td><td>${t.false_negative} missed</td></tr><tr><th>Normal</th><td>${t.false_positive} false alarms</td><td>${t.true_negative}</td></tr>`;
-  const o = model.info.other_hospital;
+  const o = model.info.other_hospital,
+    whole = (v) => v.toLocaleString('en'),
+    range = ([low, high], f) => `${f(low)} to ${f(high)}`,
+    row = (name, ...cells) => {
+      const tr = document.createElement('tr'),
+        th = Object.assign(document.createElement('th'), { scope: 'row', textContent: name });
+      tr.append(
+        th,
+        ...cells.map(([value, detail]) => {
+          const td = document.createElement('td');
+          td.append(
+            Object.assign(document.createElement('strong'), { textContent: value }),
+            Object.assign(document.createElement('small'), { textContent: detail }),
+          );
+          return td;
+        }),
+      );
+      return tr;
+    },
+    part = (p) => [pct(p.share), `${whole(p.count)} of ${whole(p.total)}, range ${range(p.range, pct)}`];
   $('elsewhere').textContent =
-    `No, not well. The same model, unchanged, scored ${o.nothing_found_flagged.total.toLocaleString('en')} X-rays with no findings and ${o.pneumonia_flagged.total} with pneumonia from the NIH hospital. It flagged ${pct(o.pneumonia_flagged.share)} of the pneumonia cases, but also ${pct(o.nothing_found_flagged.share)} of those with nothing found.`;
-  $('compare').innerHTML =
-    `<tr><th>Pneumonia caught</th><td>${pct(t.sensitivity)}</td><td>${pct(o.pneumonia_flagged.share)}</td></tr><tr><th>False alarms</th><td>${pct(1 - t.specificity)}</td><td>${pct(o.nothing_found_flagged.share)}</td></tr><tr><th>AUC (0.5 is guessing)</th><td>${t.auc.toFixed(3)}</td><td>${o.auc.toFixed(3)}</td></tr>`;
+    `The same network, unchanged, read ${whole(o.nothing_found_flagged.total)} X-rays with no findings and ${o.pneumonia_flagged.total} with pneumonia from the NIH hospital. At home it looks excellent. Elsewhere it is little better than guessing.`;
+  $('compare').replaceChildren(
+    row(
+      'Pneumonia caught',
+      [pct(t.sensitivity), `${t.true_positive} of ${t.true_positive + t.false_negative}`],
+      part(o.pneumonia_flagged),
+    ),
+    row(
+      'False alarms, on X-rays with nothing found',
+      [pct(1 - t.specificity), `${t.false_positive} of ${t.false_positive + t.true_negative}`],
+      part(o.nothing_found_flagged),
+    ),
+    row('Flagged with other findings', ['Not measured', 'The first set has none'], part(o.other_findings_flagged)),
+    row(
+      'AUC, where 0.5 is guessing',
+      [t.auc.toFixed(3), `${n} X-rays`],
+      [o.auc.toFixed(3), `range ${range(o.auc_range, (v) => v.toFixed(3))}`],
+    ),
+  );
+  const { steps, first_hospital: f, other_hospital: h } = await (await fetch('model/scores.json')).json(),
+    places = [
+      { sick: f.pneumonia, well: f.normal },
+      { sick: h.pneumonia, well: h.nothing_found },
+    ],
+    published = Math.round(model.info.threshold * steps),
+    // The drawing is 300 by 300 with room for the axes.
+    X = (v) => 42 + v * 300,
+    Y = (v) => 310 - v * 300,
+    paths = places.map(
+      (p, i) =>
+        `<path class="${'az'[i]}" d="M${curve(p)
+          .map(([x, y]) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`)
+          .join('L')}"/>`,
+    );
+  const weighAll = () => {
+    const step = +$('from').value,
+      common = $('common').value / 100,
+      now = places.map((p) => weigh(p, step, common));
+    $('from-now').textContent = (step / steps).toFixed(3);
+    $('common-now').textContent = `${$('common').value} in 100`;
+    $('curve').innerHTML =
+      `<svg viewBox="0 0 352 350" role="img" aria-label="False alarms against pneumonia caught, one curve for each hospital">${[0, 0.25, 0.5, 0.75, 1]
+        .map(
+          (v) =>
+            `<path class="grid" style="stroke-width:1" d="M42 ${Y(v)}H342M${X(v)} 10V310"/><text x="36" y="${Y(v) + 4}" text-anchor="end">${v * 100}%</text><text x="${X(v)}" y="327" text-anchor="${v === 1 ? 'end' : 'middle'}">${v * 100}%</text>`,
+        )
+        .join(
+          '',
+        )}<path class="guess" style="stroke-width:1.5" d="M42 310L342 10"/>${paths.join('')}${now.map((v, i) => `<circle class="${'az'[i]}" cx="${X(v.false_alarm)}" cy="${Y(v.found)}" r="6"/>`).join('')}<text x="192" y="346" text-anchor="middle">False alarms. Up: pneumonia caught</text></svg>`;
+    const counted = (v) => `${whole(v.count)} of ${whole(v.total)}`;
+    $('weighed').replaceChildren(
+      row('Pneumonia caught', ...now.map((v) => [pct(v.found), counted(v.caught)])),
+      row('False alarms', ...now.map((v) => [pct(v.false_alarm), counted(v.alarms)])),
+      row(
+        'A flag is right',
+        ...now.map((v) =>
+          v.believed === null
+            ? ['No flags', 'Nothing scores this high']
+            : [pct(v.believed), `if ${$('common').value} in 100 X-rays show pneumonia`],
+        ),
+      ),
+    );
+    const [, there] = now;
+    $('advice').textContent =
+      there.believed === null
+        ? 'At this threshold nothing is flagged at the second hospital, so every case is missed there.'
+        : `At the second hospital, knowing that an X-ray was flagged moves the chance of pneumonia from ${pct(common)} to ${pct(there.believed)}. No threshold repairs a score that does not separate the two groups.`;
+  };
+  Object.assign($('from'), { min: 1, max: steps - 1, value: published });
+  $('published').textContent = (published / steps).toFixed(3);
+  $('from').oninput = $('common').oninput = weighAll;
+  weighAll();
 } catch (e) {
   $('verdict').textContent = 'The model could not be loaded';
   $('why').textContent = 'Reload the page. If you opened the file directly, start a local web server first.';

@@ -6,11 +6,15 @@
 |---|---|
 | `src/model.js` | Runs the network in the browser |
 | `src/main.js` | The page |
+| `src/weigh.js` | What a threshold means at each hospital |
+| `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `kit/` | Shared frame, typeface and icons |
 | `training/train.py` | Training and testing |
-| `training/other_hospital.py` | Takes out the second hospital's test X-rays |
+| `training/other_hospital.py` | Takes the test X-rays of both hospitals out of their files |
 | `training/other_hospital.mjs` | Scores them with the browser model |
 | `model/weights.bin` | Trained weights, 32-bit floats |
 | `model/model.json` | Network shape, threshold and test results |
+| `model/scores.json` | How many test X-rays got each score, at both hospitals |
 | `samples/xrays.bin` | Six test X-rays, 64 by 64 bytes each |
 | `test/model.test.js` | Tests |
 
@@ -35,7 +39,7 @@ It takes about ten minutes on a laptop without a graphics card. Exact numbers ca
 
 ## Testing on the second hospital
 
-This runs on GitHub in `.github/workflows/other-hospital.yml`. To run it yourself, download `chestmnist_64.npz` (402 MB) from [Zenodo](https://zenodo.org/records/10519652) into `training/data`, then:
+This runs on GitHub in `.github/workflows/other-hospital.yml`. To run it yourself, download `chestmnist_64.npz` (402 MB) and `pneumoniamnist_64.npz` (21 MB) from [Zenodo](https://zenodo.org/records/10519652) into `training/data`, then:
 
 ```bash
 python training/other_hospital.py
