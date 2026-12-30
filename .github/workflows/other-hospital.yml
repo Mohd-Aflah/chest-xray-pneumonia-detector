@@ -21,7 +21,9 @@ jobs:
       - name: Download the X-rays
         run: |
           mkdir -p training/data
-          curl --proto '=https' -sSfL --retry 5 -o training/data/chestmnist_64.npz "https://zenodo.org/records/10519652/files/chestmnist_64.npz?download=1"
+          for name in chestmnist_64 pneumoniamnist_64; do
+            curl --proto '=https' -sSfL --retry 5 -o training/data/$name.npz "https://zenodo.org/records/10519652/files/$name.npz?download=1"
+          done
       - run: |
           pip install --only-binary :all: numpy==2.6.0
       - run: python training/other_hospital.py
@@ -30,6 +32,6 @@ jobs:
         run: |
           git config user.name "Mohammed Aflah"
           git config user.email "mohdaflah77@gmail.com"
-          git add model/model.json
-          git diff --cached --quiet || git commit -m "Save the results from the other hospital"
+          git add model/model.json model/scores.json
+          git diff --cached --quiet || git commit -m "Save the scores of both hospitals"
           git push

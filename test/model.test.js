@@ -34,3 +34,17 @@ test('results from the other hospital are consistent', () => {
   assert.equal(total, 22433);
   assert.ok(o.auc_range[0] < o.auc && o.auc < o.auc_range[1]);
 });
+test('the counted scores give the reported results', () => {
+  const { steps, first_hospital: a, other_hospital: b } = JSON.parse(fs.readFileSync(at('model/scores.json'))),
+    cut = Math.round(info.threshold * steps),
+    flagged = (counts) => counts.slice(cut).reduce((sum, v) => sum + v, 0),
+    all = (counts) => counts.reduce((sum, v) => sum + v, 0);
+  assert.deepEqual([flagged(a.pneumonia), all(a.pneumonia)], [info.test.true_positive, 390]);
+  assert.deepEqual([flagged(a.normal), all(a.normal)], [info.test.false_positive, 234]);
+  for (const [counts, part] of [
+    [b.pneumonia, info.other_hospital.pneumonia_flagged],
+    [b.nothing_found, info.other_hospital.nothing_found_flagged],
+    [b.other_findings, info.other_hospital.other_findings_flagged],
+  ])
+    assert.deepEqual([flagged(counts), all(counts)], [part.count, part.total]);
+});
