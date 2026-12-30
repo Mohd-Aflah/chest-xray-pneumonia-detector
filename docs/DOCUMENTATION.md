@@ -8,6 +8,7 @@
 | `src/main.js` | The page |
 | `src/weigh.js` | What a threshold means at each hospital |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `kit/` | Shared frame, typeface and icons |
 | `training/train.py` | Training and testing |
 | `training/other_hospital.py` | Takes the test X-rays of both hospitals out of their files |

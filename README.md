@@ -4,7 +4,7 @@ A small neural network that scores chest X-rays for signs of pneumonia and shows
 
 ![Every threshold at two hospitals](docs/pictures/threshold.png)
 
-**Live:** https://xray.aflah.xyz/ · **Documentation:** https://xray.aflah.xyz/documentation/
+**Live:** https://xray.aflah.xyz/ · **Documentation:** https://xray.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | An X-ray with the heatmap behind its score | Two hospitals compared, dark theme | Documentation in the site |
 |---|---|---|
@@ -89,6 +89,7 @@ Four convolution layers feed an average over the picture, so the score is exactl
 | [Training](https://xray.aflah.xyz/documentation/training/) | How the network was trained, and how to train and test it again. |
 | [Code](https://xray.aflah.xyz/documentation/code/) | Where everything is, and how to use the model in your own page. |
 | [Limits](https://xray.aflah.xyz/documentation/limits/) | What it must not be used for, and why. |
+| [Research paper](https://xray.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

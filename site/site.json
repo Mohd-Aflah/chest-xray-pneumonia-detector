@@ -17,6 +17,7 @@
     { "slug": "results", "title": "Run it and results", "lead": "Start it on your computer, and what happened at the first and the second hospital.", "parts": [["README.md", "Run it"]] },
     { "slug": "training", "title": "Training", "lead": "How the network was trained, and how to train and test it again.", "parts": [["docs/DOCUMENTATION.md", "How it was trained"], ["docs/DOCUMENTATION.md", "Training it yourself"], ["docs/DOCUMENTATION.md", "Testing on the second hospital"]] },
     { "slug": "code", "title": "Code", "lead": "Where everything is, and how to use the model in your own page.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["docs/DOCUMENTATION.md", "Using the model in code"], ["README.md", "Test it"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "A small pneumonia classifier that works at one hospital and fails at a second one.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it must not be used for, and why.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
   ]
 }
