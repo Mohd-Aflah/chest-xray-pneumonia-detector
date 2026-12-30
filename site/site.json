@@ -4,6 +4,7 @@
   "url": "https://xray.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/chest-xray-pneumonia-detector",
   "hue": 205,
+  "theme": "dark",
   "note": "For learning only, not for diagnosis. X-rays stay on this device.",
   "packages": ".",
   "out": ".",

@@ -95,7 +95,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - Data: PneumoniaMNIST from [MedMNIST v2](https://medmnist.com), Yang et al., Scientific Data 2023, CC BY 4.0. The six included samples come from it
 - Second hospital: ChestMNIST, also from MedMNIST v2, CC BY 4.0, made from NIH ChestX-ray14 (Wang et al., CVPR 2017)
 - Original X-rays: Kermany et al., Cell 2018, CC BY 4.0
