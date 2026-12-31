@@ -17,7 +17,7 @@
 | `model/model.json` | Network shape, threshold and test results |
 | `model/scores.json` | How many test X-rays got each score, at both hospitals |
 | `samples/xrays.bin` | Six test X-rays, 64 by 64 bytes each |
-| `test/model.test.js` | Tests |
+| `test/` | Tests |
 
 ## Training it yourself
 
