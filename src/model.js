@@ -19,6 +19,7 @@ export class Model {
     const { mean, std } = this.info;
     let s = this.info.size,
       x = Float32Array.from(gray, (v) => (v - mean) / std);
+    if (x.length !== s * s) throw new Error(`The picture must be ${s} by ${s} values.`);
     this.convs.forEach((c, l) => {
       x = conv(x, s, c);
       if (l < this.convs.length - 1) {
